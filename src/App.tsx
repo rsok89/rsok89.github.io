@@ -197,16 +197,6 @@ export function App() {
           </div>
 
           <p className="hero-summary">{RESUME_DATA.summary}</p>
-
-          {/* Editorial Impact Strip */}
-          <div className="impact-strip" aria-label="Career impact highlights">
-            {RESUME_DATA.impactHighlights.map((stat) => (
-              <div key={stat.label} className="impact-stat">
-                <span className="impact-stat__value">{stat.value}</span>
-                <span className="impact-stat__label">{stat.label}</span>
-              </div>
-            ))}
-          </div>
         </RevealSection>
 
         {/* Work Experience */}

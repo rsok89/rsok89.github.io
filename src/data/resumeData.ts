@@ -5,11 +5,6 @@ export interface FocusFilterOption {
   label: string;
 }
 
-export interface ImpactHighlight {
-  value: string;
-  label: string;
-}
-
 export interface RoleBullet {
   label?: string;
   text: string;
@@ -58,20 +53,6 @@ export const RESUME_DATA = {
   },
   summary:
     'Product Strategy & Business Operations Leader with 15+ years driving growth, operational excellence, and data-backed strategy across multi-billion-dollar Cloud, SaaS, and GenAI portfolios. Known for translating complex market intelligence into scalable GTM frameworks and foundational analytics infrastructure that align Product, Sales, and Engineering around high-revenue opportunities.',
-  impactHighlights: [
-    {
-      value: '15+ yrs',
-      label: 'Cloud, SaaS & GenAI Strategy',
-    },
-    {
-      value: '4% → 7.5%',
-      label: 'Projected BigQuery Trials Lift (+1,300 Paid Customers/Yr)',
-    },
-    {
-      value: '1,400+',
-      label: 'Monthly Active Executive Dashboard Visits',
-    },
-  ] as ImpactHighlight[],
   experienceSpan: '2009 — Present',
   featuredCompany: {
     name: 'Google',

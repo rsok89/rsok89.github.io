@@ -381,42 +381,6 @@ button {
   }
 }
 
-.impact-strip {
-  margin-top: 2.25rem;
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--border);
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .impact-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.75rem;
-  }
-}
-
-.impact-stat {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.impact-stat__value {
-  font-family: var(--font-serif);
-  font-size: 2rem;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
-  color: var(--primary);
-}
-
-.impact-stat__label {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: var(--muted-foreground);
-}
-
 .experience-toolbar {
   display: flex;
   flex-wrap: wrap;
