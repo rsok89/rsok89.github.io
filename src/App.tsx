@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import {
   ArrowRight,
+  Check,
   ChevronDown,
   ChevronUp,
+  Copy,
   Download,
   Mail,
   Phone,
 } from 'lucide-react';
-import { RESUME_DATA } from './data/resumeData';
+import { FOCUS_FILTERS, RESUME_DATA, type FocusFilterOption } from './data/resumeData';
 import { EarlierCompanyLogo, GoogleLogo, LinkedinIcon } from './components/CompanyLogos';
 import { RevealSection } from './components/RevealSection';
 
@@ -15,6 +17,8 @@ export function App() {
   const [expandedRoles, setExpandedRoles] = useState<Record<string, boolean>>({});
   const [openAccordions, setOpenAccordions] = useState<Record<string, boolean>>({});
   const [activeSection, setActiveSection] = useState<'experience' | 'education' | null>(null);
+  const [activeFilter, setActiveFilter] = useState<FocusFilterOption['id']>('all');
+  const [emailCopied, setEmailCopied] = useState(false);
 
   useEffect(() => {
     const expEl = document.getElementById('experience');
@@ -43,6 +47,25 @@ export function App() {
 
   const toggleAccordion = (itemId: string) => {
     setOpenAccordions((prev) => ({ ...prev, [itemId]: !prev[itemId] }));
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(RESUME_DATA.contact.email);
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2000);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = RESUME_DATA.contact.email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+      setEmailCopied(true);
+      window.setTimeout(() => setEmailCopied(false), 2000);
+    }
   };
 
   const handleDownloadPdf = async () => {
@@ -130,14 +153,35 @@ export function App() {
                   <Phone size={14} strokeWidth={1.75} aria-hidden="true" />
                   <span>{RESUME_DATA.contact.phoneDisplay}</span>
                 </a>
-                <a
-                  id="hero-email-link"
-                  href={RESUME_DATA.contact.emailHref}
-                  className="hero-contact-link"
-                >
-                  <Mail size={14} strokeWidth={1.75} aria-hidden="true" />
-                  <span>{RESUME_DATA.contact.email}</span>
-                </a>
+
+                <span className="hero-email-group">
+                  <a
+                    id="hero-email-link"
+                    href={RESUME_DATA.contact.emailHref}
+                    className="hero-contact-link"
+                  >
+                    <Mail size={14} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{RESUME_DATA.contact.email}</span>
+                  </a>
+                  <button
+                    id="copy-email-btn"
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className={`btn-copy-email ${emailCopied ? 'btn-copy-email--copied' : ''}`}
+                    aria-label="Copy email address"
+                    title="Copy email address"
+                  >
+                    {emailCopied ? (
+                      <>
+                        <Check size={12} strokeWidth={2.2} aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <Copy size={12} strokeWidth={1.85} aria-hidden="true" />
+                    )}
+                  </button>
+                </span>
+
                 <a
                   id="hero-linkedin-link"
                   href={RESUME_DATA.contact.linkedinHref}
@@ -153,6 +197,16 @@ export function App() {
           </div>
 
           <p className="hero-summary">{RESUME_DATA.summary}</p>
+
+          {/* Editorial Impact Strip */}
+          <div className="impact-strip" aria-label="Career impact highlights">
+            {RESUME_DATA.impactHighlights.map((stat) => (
+              <div key={stat.label} className="impact-stat">
+                <span className="impact-stat__value">{stat.value}</span>
+                <span className="impact-stat__label">{stat.label}</span>
+              </div>
+            ))}
+          </div>
         </RevealSection>
 
         {/* Work Experience */}
@@ -162,27 +216,57 @@ export function App() {
             <span className="section-meta">{RESUME_DATA.experienceSpan}</span>
           </div>
 
-          {/* Google Header */}
-          <div className="company-header">
-            <div className="company-badge-lg">
-              <GoogleLogo />
+          {/* Google Header + Focus Filter */}
+          <div className="experience-toolbar">
+            <div className="company-header" style={{ marginBottom: 0 }}>
+              <div className="company-badge-lg">
+                <GoogleLogo />
+              </div>
+              <div>
+                <h3 className="company-name">{RESUME_DATA.featuredCompany.name}</h3>
+                <p className="company-meta">{RESUME_DATA.featuredCompany.meta}</p>
+              </div>
             </div>
-            <div>
-              <h3 className="company-name">{RESUME_DATA.featuredCompany.name}</h3>
-              <p className="company-meta">{RESUME_DATA.featuredCompany.meta}</p>
+
+            <div className="focus-filter-bar" role="group" aria-label="Filter highlights by focus area">
+              {FOCUS_FILTERS.map((filter) => {
+                const isActive = activeFilter === filter.id;
+                return (
+                  <button
+                    key={filter.id}
+                    id={`focus-filter-${filter.id}`}
+                    type="button"
+                    onClick={() => setActiveFilter(filter.id)}
+                    aria-pressed={isActive}
+                    className={`focus-pill ${isActive ? 'focus-pill--active' : ''}`}
+                  >
+                    {filter.label}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
           {/* Google Timeline Roles */}
           <div className="timeline-roles">
             {RESUME_DATA.featuredCompany.roles.map((role) => {
-              const isExpanded = Boolean(expandedRoles[role.id]);
-              const initialLimit = role.initialVisibleCount ?? role.bullets.length;
-              const hasHiddenBullets = role.bullets.length > initialLimit;
-              const hiddenCount = role.bullets.length - initialLimit;
+              const filteredBullets =
+                activeFilter === 'all'
+                  ? role.bullets
+                  : role.bullets.filter((b) => b.tags.includes(activeFilter));
+
+              if (filteredBullets.length === 0) {
+                return null;
+              }
+
+              const isFiltering = activeFilter !== 'all';
+              const isExpanded = isFiltering || Boolean(expandedRoles[role.id]);
+              const initialLimit = role.initialVisibleCount ?? filteredBullets.length;
+              const hasHiddenBullets = !isFiltering && filteredBullets.length > initialLimit;
+              const hiddenCount = filteredBullets.length - initialLimit;
               const visibleBullets = isExpanded
-                ? role.bullets
-                : role.bullets.slice(0, initialLimit);
+                ? filteredBullets
+                : filteredBullets.slice(0, initialLimit);
 
               return (
                 <article key={role.id} className="timeline-role">

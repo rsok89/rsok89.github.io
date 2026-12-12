@@ -1,6 +1,19 @@
+export type FocusTag = 'ai-strategy' | 'gtm-growth' | 'ops-scale';
+
+export interface FocusFilterOption {
+  id: 'all' | FocusTag;
+  label: string;
+}
+
+export interface ImpactHighlight {
+  value: string;
+  label: string;
+}
+
 export interface RoleBullet {
   label?: string;
   text: string;
+  tags: FocusTag[];
 }
 
 export interface GoogleRole {
@@ -21,6 +34,13 @@ export interface EarlierRole {
   bullets: string[];
 }
 
+export const FOCUS_FILTERS: FocusFilterOption[] = [
+  { id: 'all', label: 'All' },
+  { id: 'ai-strategy', label: 'AI & Strategy' },
+  { id: 'gtm-growth', label: 'GTM & Growth' },
+  { id: 'ops-scale', label: 'Ops & Scale' },
+];
+
 export const RESUME_DATA = {
   brand: 'RS.',
   name: 'Randy Sok',
@@ -37,7 +57,21 @@ export const RESUME_DATA = {
     linkedinHref: 'https://www.linkedin.com/in/rs89/',
   },
   summary:
-    'High-impact Product Strategy & Business Operations Leader with 15+ years of experience driving growth, operational excellence, and data-backed strategies for multi-billion dollar Cloud, SaaS, and GenAI portfolios. Proven track record of architecting scalable go-to-market (GTM) frameworks, building foundational analytics infrastructure, and translating complex market intelligence into high-revenue growth initiatives. Collaborative builder of high-performing cross-functional teams, skilled in aligning product, sales, and engineering to unlock new market opportunities.',
+    'Product Strategy & Business Operations Leader with 15+ years driving growth, operational excellence, and data-backed strategy across multi-billion-dollar Cloud, SaaS, and GenAI portfolios. Known for translating complex market intelligence into scalable GTM frameworks and foundational analytics infrastructure that align Product, Sales, and Engineering around high-revenue opportunities.',
+  impactHighlights: [
+    {
+      value: '15+ yrs',
+      label: 'Cloud, SaaS & GenAI Strategy',
+    },
+    {
+      value: '4% → 7.5%',
+      label: 'Projected BigQuery Trials Lift (+1,300 Paid Customers/Yr)',
+    },
+    {
+      value: '1,400+',
+      label: 'Monthly Active Executive Dashboard Visits',
+    },
+  ] as ImpactHighlight[],
   experienceSpan: '2009 — Present',
   featuredCompany: {
     name: 'Google',
@@ -53,42 +87,52 @@ export const RESUME_DATA = {
           {
             label: 'GenAI & BI Product Strategy:',
             text: 'Led GenAI-driven business intelligence product strategy and analytics for Looker, identifying a multi-billion-dollar market transformation opportunity and partnering with GTM to drive significant incremental revenue via targeted growth initiatives.',
+            tags: ['ai-strategy', 'gtm-growth'],
           },
           {
             label: 'Knowledge Catalog & AI Strategy:',
             text: 'Led product strategy for Google Data Cloud’s Knowledge Catalog, defining the semantic and metadata foundation to ground data agents in trusted business context and power context-aware analytics, accurate reporting, and reliable AI-driven insights across enterprise data.',
-          },
-          {
-            label: 'Market Sizing & Frameworks:',
-            text: 'Co-led the GCP Data & Analytics TAM/SAM market-sizing initiative, designing and operationalizing a refined opportunity-assessment framework (TAM → OSAM → CSAM) that identified a multi-billion-dollar opportunity by FY27.',
-          },
-          {
-            label: 'Competitive Intelligence:',
-            text: 'Established the cross-functional GCP Compete Council, authoring deep-dive competitive analyses of major industry events to deliver critical executive intelligence and steer product roadmap priorities.',
-          },
-          {
-            label: 'Pricing & Churn Strategy:',
-            text: 'Directed a comprehensive Looker Pricing Investigation and churn analysis, proposing strategic packaging and pricing adjustments to mitigate key churn factors and support scaling toward a multi-billion-dollar TAM by 2030 for a large ARR business.',
+            tags: ['ai-strategy'],
           },
           {
             label: 'Growth Optimization:',
             text: 'Championed the BigQuery Trials Revamp Strategy, designing top-of-funnel and onboarding optimizations projected to boost conversion rates from 4% to 7.5%, potentially adding 1,300+ paid customers annually.',
+            tags: ['gtm-growth'],
           },
           {
             label: 'AI Enablement & Adoption:',
             text: "Spearheaded the division's inaugural Data Cloud AI-First enablement program to accelerate AI adoption, launching an internal hub, resource toolkits, and weekly training sessions while establishing North Star metrics (tool usage, token consumption, automation levels) to track org-wide impact.",
+            tags: ['ai-strategy', 'ops-scale'],
+          },
+          {
+            label: 'Market Sizing & Frameworks:',
+            text: 'Co-led the GCP Data & Analytics TAM/SAM market-sizing initiative, designing and operationalizing a refined opportunity-assessment framework (TAM → OSAM → CSAM) that identified a multi-billion-dollar opportunity by FY27.',
+            tags: ['ai-strategy', 'gtm-growth'],
+          },
+          {
+            label: 'Competitive Intelligence:',
+            text: 'Established the cross-functional GCP Compete Council, authoring deep-dive competitive analyses of major industry events to deliver critical executive intelligence and steer product roadmap priorities.',
+            tags: ['ai-strategy', 'gtm-growth'],
+          },
+          {
+            label: 'Pricing & Churn Strategy:',
+            text: 'Directed a comprehensive Looker Pricing Investigation and churn analysis, proposing strategic packaging and pricing adjustments to mitigate key churn factors and support scaling toward a multi-billion-dollar TAM by 2030 for a large ARR business.',
+            tags: ['gtm-growth'],
           },
           {
             label: 'Operating Cadence & Governance:',
             text: 'Revamped and managed core business operating cadences for BI & DA, accelerating executive decision-making and providing pipeline visibility over a multi-billion-dollar migrations pipeline.',
+            tags: ['ops-scale'],
           },
           {
             label: 'Organizational Effectiveness:',
-            text: 'Directed organizational effectiveness strategies for the Data & Analytics division, including reviving the Bureaucracy Busters program and executing leadership initiatives based on Googlegeist feedback to improve team health and efficiency.',
+            text: 'Directed organizational effectiveness strategies for the Data & Analytics division, reviving an org-wide operational streamlining program and executing leadership initiatives driven by employee engagement survey feedback to improve team health and efficiency.',
+            tags: ['ops-scale'],
           },
           {
             label: 'Analytics Infrastructure:',
             text: 'Designed and launched the foundational DA Datahub and Customer Targeting Dashboard, consolidating usage telemetry and competitor insights to provide a 360-degree customer view for GTM and Product leadership.',
+            tags: ['gtm-growth', 'ops-scale'],
           },
         ],
       },
@@ -101,22 +145,27 @@ export const RESUME_DATA = {
           {
             label: 'Team Leadership:',
             text: 'Built and led a high-performing team of 4 managing Commercial Product Operations, encompassing program management (NPI), strategy, and analytics for Chrome Enterprise.',
+            tags: ['ops-scale'],
           },
           {
             label: 'GTM Prioritization:',
-            text: 'Developed quantitative opportunity scoring and the Account Deal Blockers framework, aligning Sales and Product Engineering to unblock $32M+ in potential revenue.',
+            text: 'Developed quantitative opportunity scoring and the Account Deal Blockers framework, aligning Sales and Product Engineering to unblock $XXM+ in potential revenue.',
+            tags: ['gtm-growth'],
           },
           {
             label: 'Operational Excellence:',
             text: 'Standardized the Chrome GTM feature request pipeline by launching "Feature Planner" to track 1,000+ requests, earning the Chrome Operational Excellence Award for optimizing cross-functional product delivery.',
+            tags: ['gtm-growth', 'ops-scale'],
           },
           {
             label: 'Customer Escalation & SLA Management:',
-            text: 'Established a scalable Chrome Data Request process using Buganizer, successfully managing 570+ requests while exceeding SLA targets (2-hour average response, 7-day resolution).',
+            text: 'Established a scalable Chrome Data Request process via internal issue-tracking workflows, successfully managing 570+ requests while exceeding SLA targets (2-hour average response, 7-day resolution).',
+            tags: ['ops-scale'],
           },
           {
             label: 'Technical Architecture & Dashboards:',
-            text: 'Served as Technical Architect for Project Play Doh, consolidating complex G Suite and Chrome datasets to power executive dashboards tracking enterprise adoption readiness (1,400+ active monthly visits).',
+            text: 'Served as Technical Architect for an enterprise adoption analytics platform, consolidating complex Workspace and Chrome datasets to power executive dashboards tracking enterprise readiness (1,400+ active monthly visits).',
+            tags: ['ai-strategy', 'ops-scale'],
           },
         ],
       },
@@ -129,18 +178,22 @@ export const RESUME_DATA = {
           {
             label: 'System Upgrades:',
             text: 'Strategically led bi-annual Workday upgrades (Workday 29 & 30), orchestrating 600+ regression tests with zero business disruption.',
+            tags: ['ops-scale'],
           },
           {
             label: 'Operational Efficiency:',
             text: "Resolved 200+ Workday bugs and feature requests, shrinking the team's queue by 85% and establishing a rapid, same-day response model.",
+            tags: ['ops-scale'],
           },
           {
             label: 'Process Automation:',
             text: 'Automated critical, localized HR processes across 50+ countries, improving data integrity and minimizing payroll risks.',
+            tags: ['ops-scale'],
           },
           {
             label: 'Analytics & UX:',
             text: 'Overhauled Workday reporting infrastructure to reduce critical report generation times from hours to near-instantaneous; redesigned employee-facing portals to enhance user experience.',
+            tags: ['ops-scale'],
           },
         ],
       },
